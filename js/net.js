@@ -55,6 +55,7 @@ export class Net {
       this.countdown = m.left;
     } else if (m.t === "start") {
       this.started = true;
+      this.countdown = 0;
     } else if (m.t === "snap") {
       for (const [id, x, z, yaw] of m.p) {
         const b = this.boats.get(id);

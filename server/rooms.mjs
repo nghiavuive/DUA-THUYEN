@@ -131,12 +131,17 @@ class Room {
     if (!this.members.size) { this.idle += dt; return; }
     this.idle = 0;
     if (this.countdown > 0) {
+      const before = Math.ceil(this.countdown);
       this.countdown -= dt;
       if (this.countdown <= 0) {
         this.countdown = 0; this.started = true;
         const now = this.hub.clock();
         for (const mm of this.members.values()) mm.lapStartAt = now; // bắt đầu bấm giờ vòng 1 ngay lúc xuất phát
         this.broadcast({ t: "start" });
+      } else {
+        // Chỉ phát lại khi số nguyên giây thay đổi (3 → 2 → 1), tránh spam gói tin mỗi tick.
+        const after = Math.ceil(this.countdown);
+        if (after !== before) this.broadcast({ t: "countdown", left: after });
       }
     }
     this.snapT -= dt;
