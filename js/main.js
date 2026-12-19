@@ -195,7 +195,7 @@ function frame(now) {
   // thuyền của mình
   const self = otherMeshes.get("__self__");
   self.mesh.position.set(myBoat.x, Math.sin(myBoat.bobT * 1.6) * 0.15, myBoat.z);
-  self.mesh.rotation.y = -(myBoat.yaw * Math.PI) / 180;
+  self.mesh.rotation.y = (myBoat.yaw * Math.PI) / 180;
   self.mesh.rotation.z = Math.sin(myBoat.bobT * 1.3) * 0.03;
 
   // thuyền người khác: trượt mượt về vị trí mới nhất nhận được
@@ -207,7 +207,7 @@ function frame(now) {
     o.mesh.position.x += (b.x - o.mesh.position.x) * k;
     o.mesh.position.z += (b.z - o.mesh.position.z) * k;
     o.mesh.position.y = Math.sin(performance.now() / 500 + id) * 0.15;
-    const targetYawRad = -(b.yaw * Math.PI) / 180;
+    const targetYawRad = (b.yaw * Math.PI) / 180;
     o.mesh.rotation.y += ((targetYawRad - o.mesh.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * k;
   }
 
