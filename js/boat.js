@@ -27,7 +27,8 @@ export class Boat {
     this.speed += Math.sign(want - this.speed) * Math.min(Math.abs(want - this.speed), accel * dt);
     this.speed *= 1 - DRAG * dt * 0.15; // cản nước nhẹ ngay cả khi đang ga
     const turnFactor = Math.min(1, Math.abs(this.speed) / (MAX_SPEED * 0.5));
-    this.yaw += intent.steer * TURN_RATE * turnFactor * dt * Math.sign(this.speed || 1);
+    // Trừ ở đây vì mô hình/camera vẽ góc quay theo chiều ngược (xem main.js: rotation.y = -(yaw*PI/180)).
+    this.yaw -= intent.steer * TURN_RATE * turnFactor * dt * Math.sign(this.speed || 1);
     this._drift(dt);
     this.bobT += dt;
   }
